@@ -1,0 +1,65 @@
+enum Sessionlevel {
+ beginner,
+ intermediate,
+ advanced,
+}
+abstract class Studyitem{
+ final String title;
+ final Sessionlevel level;
+ Studyitem(this.title,this.level);
+}
+mixin Describable{
+ String summaryLine();
+}
+classconceptTopic;extends; Studyitem; with; void Describable{
+ final int exercisesCount;
+ int _completedExercises=0;
+void conceptTopic;var title;
+var level;
+(title,level,exercisesCount);
+
+
+}
+@override
+int estimatedMinutes()=>exercisesCount*10;
+@override
+String summaryLine(){
+return 'ConceptTopic,$level,$title, $ _completedExercises';
+}
+classMinilab extends Studyitem with  Describable{
+final int stepsCount;
+Minilab(title,level,this.stepsCount);
+@override
+int estimatedMinutes()=>(stepsCount*5)+10;
+@@override
+String summaryLine(){return'Minilab,$level,$title,$stepsCountstep';}
+int get CmpletedExercises=>_completedExercises;
+set completedExercises(int value){
+if(value<0){
+print('Warning');
+return;}
+if(value>exercisesCount){print('Warning'); return;}
+int totalTimeBy(
+List<StudyItem> items,
+bool Function(StudyItem) predicate
+)returnitems
+where(predicate)
+void main(){
+var topic1 =ConceptTopic('Variables, Null Safety & Loops',SessionLevel.beginner,3);
+topic1.Completed Exercises=2;
+var topic2=ConceptTopic('Functions, OOP & Mixins;,SessionLevel.intermediate,4);
+ topic2.Completed Exercises=1;
+varlab=MiniLab('Collections & Polymorphism Practice',SessionLevel.advanced,4);
+Set<SessionLevel> unique levels=studyitems.map((item)=>item.levwl).toSet();
+Map<SessionLevel, int>levelCounts={};
+print('uniquelevels:$niquelevels');
+print('Enter a newbeginner topic title(or press Enter to skip):
+String? title=stdin.readLineSync();
+
+
+
+print('Filter items with estimated minutes >=');
+String? input=stdin.readLineSync();
+int minuites=int.tryparse(input??")??0;
+int total=totalTimeBy(studyitems,(item)=>item.estimatedMinutes()=>minuits)
+print(total);
