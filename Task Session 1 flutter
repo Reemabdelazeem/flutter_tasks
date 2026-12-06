@@ -1,0 +1,85 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+void main(){
+  runApp(MyApp());
+}
+class MyApp extends StatelessWidget {
+   const MyApp({super.key});
+
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home:WaterTracker()
+    );
+  }
+}
+class WaterTracker extends StatefulWidget {
+  const WaterTracker({super.key});
+
+
+  @override
+  State<WaterTracker> createState() => _WaterTrackerState();
+}
+
+class _WaterTrackerState extends State<WaterTracker> {
+  int counter=0;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Water Tracker"),
+      foregroundColor: Colors.white,
+        backgroundColor: Colors.lightBlue,
+        actions: [
+          IconButton(onPressed:() {setState((){counter=0;});
+    },
+icon: Icon(Icons.refresh))
+        ],
+      ),
+      body: Center(
+        child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+
+          children:[
+            Icon(Icons.local_drink,
+            size: 100,
+            color: Colors.lightBlue),
+            Text("$counter/8 cups",
+              style: TextStyle( fontSize:30,
+                fontWeight:FontWeight.bold,),),
+
+          ]
+        ),
+
+      ),
+      floatingActionButton:Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children:[FloatingActionButton.small(
+          onPressed:()
+      {setState(() { if(counter>0)
+      counter--;
+      });
+      },
+
+         backgroundColor:Colors.lightBlue,
+         foregroundColor:Colors.white,
+    child: Icon(Icons.remove), ),
+SizedBox(width: 900),
+
+FloatingActionButton.small(
+onPressed:() {setState((){
+    counter++;
+    });
+    },
+
+        backgroundColor: Colors.lightBlue,
+        foregroundColor: Colors.white,
+    child:  Icon(Icons.add),
+    ),
+    ],
+
+      ),
+    ) ;
+  }
+}
