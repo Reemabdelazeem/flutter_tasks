@@ -65,7 +65,7 @@ icon: Icon(Icons.refresh))
          backgroundColor:Colors.lightBlue,
          foregroundColor:Colors.white,
     child: Icon(Icons.remove), ),
-SizedBox(width: 900),
+SizedBox(width: 1400),
 
 FloatingActionButton.small(
 onPressed:() {setState((){
