@@ -68,7 +68,7 @@ icon: Icon(Icons.refresh))
 SizedBox(width: 1400),
 
 FloatingActionButton.small(
-onPressed:() {setState((){
+onPressed:() {setState((){if(counter<8)
     counter++;
     });
     },
